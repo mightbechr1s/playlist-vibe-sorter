@@ -527,17 +527,17 @@
     * { box-sizing: border-box; font-family: -apple-system, "Segoe UI", Roboto, sans-serif; }
     .ico { width: 14px; height: 14px; flex: 0 0 auto; display: block; }
     #pill {
-      pointer-events: auto; position: fixed; right: 16px; bottom: 78px;
-      display: inline-flex; align-items: center; gap: 6px;
-      background: #1ed760; color: #000; border: 0; border-radius: 999px;
-      padding: 9px 15px; font-weight: 700; font-size: 13px; cursor: pointer;
-      box-shadow: 0 4px 16px rgba(0,0,0,.5);
+      pointer-events: auto; position: fixed; right: 24px; bottom: 108px;
+      display: inline-flex; align-items: center; gap: 7px;
+      background: #1ed760; color: #000; border: 1px solid rgba(255,255,255,.2); border-radius: 999px;
+      padding: 10px 18px; font-weight: 700; font-size: 13.5px; cursor: pointer;
+      box-shadow: 0 6px 22px rgba(0,0,0,.65);
     }
-    #pill:hover { background: #3be477; }
+    #pill:hover { background: #3be477; transform: translateY(-1px); }
     #panel {
-      pointer-events: auto; position: fixed; right: 16px; bottom: 124px;
+      pointer-events: auto; position: fixed; right: 24px; bottom: 156px;
       width: 392px; max-width: calc(100vw - 32px);
-      height: 560px; max-height: calc(100vh - 140px); max-height: calc(100dvh - 140px);
+      height: 560px; max-height: calc(100vh - 176px); max-height: calc(100dvh - 176px);
       display: flex; flex-direction: column; overflow: hidden;
       background: #141414; color: #eee; border: 1px solid #2b2b2b; border-radius: 12px;
       box-shadow: 0 14px 42px rgba(0,0,0,.72); font-size: 13px;
