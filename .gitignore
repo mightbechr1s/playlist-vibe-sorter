@@ -1,0 +1,13 @@
+# build output
+dist/
+
+# local scratch and personal playlist data — never commit
+*.bundle.js
+*bundle.js
+__pycache__/
+*.py
+*.txt
+token.json
+favs_*.json
+expected_uids.json
+target_order.json

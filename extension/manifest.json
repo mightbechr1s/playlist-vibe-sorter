@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Playlist Vibe Sorter",
+  "short_name": "Vibe Sorter",
+  "version": "1.2.0",
+  "minimum_chrome_version": "111",
+  "description": "Sort your open Spotify web-player playlist into vibe buckets, one artist per group, in place. Works locally in your browser.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://open.spotify.com/*"],
+      "js": ["sorter.js"],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    }
+  ]
+}
