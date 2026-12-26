@@ -60,7 +60,7 @@ The dropdown remembers every playlist you've loaded (up to 50). Selecting one lo
 | Permissions | None requested. Content script runs only on `https://open.spotify.com/*` |
 | Network | `open.spotify.com/api/server-time`, `/api/token`, and `api-partner.spotify.com/pathfinder/v2/query` — Spotify's own web-player API, using your existing session cookies |
 | Token | Minted from Spotify's own TOTP flow, held only in memory, never stored, logged, or sent elsewhere |
-| Storage | `localStorage` on `open.spotify.com` only: buckets, artist map, preset-related state, playlist list, panel position, up to 3 undo backups per playlist. Every read is size-capped and validated |
+| Storage | `localStorage` on `open.spotify.com` only: buckets, artist map, preset-related state, playlist list, panel position, up to 3 undo backups per playlist, and local support/nudge state. Every read is size-capped and validated |
 | Execution | No remote code, no `eval` of fetched content, no obfuscation. The extension is a single readable `sorter.js` |
 
 ## Troubleshooting
@@ -73,6 +73,24 @@ The dropdown remembers every playlist you've loaded (up to 50). Selecting one lo
 | Panel doesn't appear | Confirm the extension is enabled and reload the Spotify tab. The content script runs at `document_idle` |
 | Page shows "Playback of protected content is not enabled" after refresh | A Spotify/browser DRM state issue, not the sorter. Reload the tab or restart the browser; the playlist data is already sorted |
 | Token endpoint returns 401/403 | Spotify rotated the web player's TOTP secret/version. Re-extract `SECRET`, `TOTP_VER`, and the two GraphQL hashes from `web-player.bundle.js` and bump the constants at the top of `sorter.js` |
+
+## Support / Donate
+
+Playlist Vibe Sorter includes a built-in **Support / Donate via PayPal** section inside the extension panel (no third-party SDKs or tracking scripts — clicking **Donate with PayPal** opens PayPal directly in a new tab, and **QR** reveals a scannable PayPal QR code).
+
+<p align="left">
+  <a href="https://www.paypal.com/donate/?business=chrismakesweb%40gmail.com&currency_code=USD&item_name=Playlist+Vibe+Sorter+Support">
+    <img src="extension/icons/paypal-qr.jpg" alt="PayPal QR Code — CW Webster" width="200">
+  </a>
+</p>
+
+To change the PayPal recipient or preset amounts before building/releasing:
+1. Open [extension/sorter.js](extension/sorter.js) and edit `DONATE_CONFIG` near the top:
+   - Set `paypalMe` to your PayPal.Me handle (e.g. `'johndoe'`), **or**
+   - Set `paypalBusiness` to your PayPal email / merchant ID (currently `chrismakesweb@gmail.com`), **or**
+   - Set `hostedButtonId` to a PayPal Donate hosted button ID.
+2. Adjust `currency`, `amounts` (default `[3, 5, 10]`), `defaultAmount`, or `qrDataUri` if needed.
+3. Rebuild the release zips with `node scripts/build.mjs`.
 
 ## Build & release
 
