@@ -79,7 +79,7 @@ The dropdown remembers every playlist you've loaded (up to 50). Selecting one lo
 Playlist Vibe Sorter includes a built-in **Support / Donate via PayPal** section inside the extension panel (no third-party SDKs or tracking scripts — clicking **Donate with PayPal** opens PayPal directly in a new tab, and **QR** reveals a scannable PayPal QR code).
 
 <p align="left">
-  <a href="https://www.paypal.com/donate/?business=chrismakesweb%40gmail.com&currency_code=USD&item_name=Playlist+Vibe+Sorter+Support">
+  <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=chrismakesweb%40gmail.com&currency_code=USD&item_name=Playlist+Vibe+Sorter+Support&no_shipping=1">
     <img src="extension/icons/paypal-qr.jpg" alt="PayPal QR Code — CW Webster" width="200">
   </a>
 </p>

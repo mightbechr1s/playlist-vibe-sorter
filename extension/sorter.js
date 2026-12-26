@@ -503,191 +503,342 @@
   host.style.cssText = 'position:fixed;inset:0;z-index:2147483647;pointer-events:none;';
   document.documentElement.appendChild(host);
   const root = host.attachShadow({ mode: 'open' });
+  const ICO = {
+    bars: '<svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3 4h10M3 8h7M3 12h4"/><path d="M12 8v5m0 0-2-2m2 2 2-2"/></svg>',
+    help: '<svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M6.2 6.3a1.9 1.9 0 0 1 3.6.7c0 1.2-1.8 1.4-1.8 2.5"/><circle cx="8" cy="11.7" r=".6" fill="currentColor" stroke="none"/></svg>',
+    close: '<svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>',
+    ext: '<svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3H13v3.5M13 3 7.5 8.5M6.5 4H4a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1V9.5"/></svg>',
+    refresh: '<svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.3-3.4M13 2.5v2.6h-2.6"/></svg>',
+    artists: '<svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.2" cy="5.2" r="2.3"/><path d="M2.2 13a4 4 0 0 1 8 0"/><path d="M11.5 3.5v5.5a1.5 1.5 0 1 1-1-1.4"/></svg>',
+    buckets: '<svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5 8 2.5 13.5 5 8 7.5 2.5 5Z"/><path d="M2.5 8.2 8 10.7l5.5-2.5M2.5 11.4 8 13.9l5.5-2.5"/></svg>',
+    preview: '<svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 8s2.3-4.2 6.2-4.2S14.2 8 14.2 8s-2.3 4.2-6.2 4.2S1.8 8 1.8 8Z"/><circle cx="8" cy="8" r="1.8"/></svg>',
+    heart: '<svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13.3S2.3 9.7 2.3 5.8a3.1 3.1 0 0 1 5.7-1.7 3.1 3.1 0 0 1 5.7 1.7c0 3.9-5.7 7.5-5.7 7.5Z"/></svg>',
+    search: '<svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.3"/><path d="m10.3 10.3 3 3"/></svg>',
+    up: '<svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5 8 5.5l4 4"/></svg>',
+    down: '<svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5 8 10.5l4-4"/></svg>',
+    trash: '<svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5h10M6 4.5V3h4v1.5M5 4.5v8h6v-8"/></svg>',
+    export: '<svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v7.2M5.3 7 8 9.8 10.7 7M3 11.5v1.5h10v-1.5"/></svg>',
+    import: '<svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9.8V2.5M5.3 5.2 8 2.5l2.7 2.7M3 11.5v1.5h10v-1.5"/></svg>',
+    undo: '<svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5H10a3.3 3.3 0 0 1 0 6.6H7M6.5 4 4 6.5 6.5 9"/></svg>',
+    qr: '<svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx=".7"/><rect x="9" y="2.5" width="4.5" height="4.5" rx=".7"/><rect x="2.5" y="9" width="4.5" height="4.5" rx=".7"/><path d="M9.5 9.5h1.5v1.5H9.5zM12 9.5h1.5M9.5 13h4v-1.5"/></svg>',
+  };
   root.innerHTML = `<style>
     :host { all: initial; }
     * { box-sizing: border-box; font-family: -apple-system, "Segoe UI", Roboto, sans-serif; }
+    .ico { width: 14px; height: 14px; flex: 0 0 auto; display: block; }
     #pill {
       pointer-events: auto; position: fixed; right: 16px; bottom: 78px;
+      display: inline-flex; align-items: center; gap: 6px;
       background: #1ed760; color: #000; border: 0; border-radius: 999px;
-      padding: 9px 16px; font-weight: 700; font-size: 13px; cursor: pointer;
+      padding: 9px 15px; font-weight: 700; font-size: 13px; cursor: pointer;
       box-shadow: 0 4px 16px rgba(0,0,0,.5);
     }
     #pill:hover { background: #3be477; }
     #panel {
       pointer-events: auto; position: fixed; right: 16px; bottom: 124px;
-      width: 370px; max-width: calc(100vw - 32px);
-      max-height: calc(100vh - 140px); max-height: calc(100dvh - 140px);
-      overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain;
-      background: #181818; color: #eee; border: 1px solid #333; border-radius: 12px;
-      box-shadow: 0 12px 40px rgba(0,0,0,.65); font-size: 13px;
-      scrollbar-width: thin; scrollbar-color: #3a3a3a transparent;
+      width: 392px; max-width: calc(100vw - 32px);
+      height: 560px; max-height: calc(100vh - 140px); max-height: calc(100dvh - 140px);
+      display: flex; flex-direction: column; overflow: hidden;
+      background: #141414; color: #eee; border: 1px solid #2b2b2b; border-radius: 12px;
+      box-shadow: 0 14px 42px rgba(0,0,0,.72); font-size: 13px;
     }
-    #panel::-webkit-scrollbar, #list::-webkit-scrollbar, #liveList::-webkit-scrollbar, #prevBody::-webkit-scrollbar {
-      width: 8px; height: 8px;
-    }
-    #panel::-webkit-scrollbar-thumb, #list::-webkit-scrollbar-thumb, #liveList::-webkit-scrollbar-thumb, #prevBody::-webkit-scrollbar-thumb {
-      background: #3a3a3a; border-radius: 4px;
-    }
-    #panel::-webkit-scrollbar-track, #list::-webkit-scrollbar-track, #liveList::-webkit-scrollbar-track, #prevBody::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    .head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding: 12px 14px 8px; border-bottom: 1px solid #2a2a2a; position: sticky; top: 0; z-index: 3; background: #181818; border-radius: 12px 12px 0 0; cursor: move; user-select: none; }
     [hidden] { display: none !important; }
-    .title { font-weight: 700; font-size: 15px; }
-    .sub { color: #9a9a9a; font-size: 12px; margin-top: 2px; max-width: 280px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    #close { background: none; border: 0; color: #9a9a9a; font-size: 20px; line-height: 1; cursor: pointer; padding: 0 2px; }
-    #close:hover { color: #fff; }
-    .meta { padding: 8px 14px; color: #a7a7a7; font-size: 12px; border-bottom: 1px solid #2a2a2a; }
-    .plrow { display: flex; gap: 6px; align-items: center; padding: 8px 14px; border-bottom: 1px solid #2a2a2a; }
-    .plrow select { flex: 1 1 auto; min-width: 0; background: #242424; color: #eee; border: 1px solid #3a3a3a; border-radius: 5px; padding: 4px 6px; font-size: 12px; }
+    .tab-body::-webkit-scrollbar, #liveList::-webkit-scrollbar { width: 6px; height: 6px; }
+    .tab-body::-webkit-scrollbar-thumb, #liveList::-webkit-scrollbar-thumb { background: #363636; border-radius: 3px; }
+    .tab-body::-webkit-scrollbar-track, #liveList::-webkit-scrollbar-track { background: transparent; }
+
+    .head {
+      flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 11px 12px 10px 14px; border-bottom: 1px solid #242424;
+      background: #181818; cursor: move; user-select: none;
+    }
+    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1 1 auto; }
+    .brand-mark {
+      width: 26px; height: 26px; border-radius: 7px; flex: 0 0 auto;
+      background: rgba(30,215,96,.14); color: #1ed760;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .brand-txt { min-width: 0; }
+    .title { font-weight: 700; font-size: 14px; line-height: 1.2; color: #fff; }
+    .sub { color: #9a9a9a; font-size: 11px; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .head-acts { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; }
+    .ico-btn {
+      width: 28px; height: 28px; border-radius: 7px; border: 1px solid transparent;
+      background: transparent; color: #9a9a9a; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; padding: 0;
+    }
+    .ico-btn:hover:not(:disabled) { background: #262626; color: #fff; }
+    .ico-btn.on { background: #242424; border-color: #383838; color: #1ed760; }
+    .ico-btn:disabled { opacity: .4; cursor: default; }
+
+    .plbar {
+      flex: 0 0 auto; padding: 8px 14px; background: #181818; border-bottom: 1px solid #242424;
+    }
+    .plrow { display: flex; gap: 6px; align-items: center; }
+    .plrow select {
+      flex: 1 1 auto; min-width: 0; background: #222; color: #eee;
+      border: 1px solid #343434; border-radius: 6px; padding: 5px 8px; font-size: 12px;
+    }
     .plrow select:disabled { opacity: .5; }
-    a.btn { text-decoration: none; display: inline-flex; align-items: center; }
-    .gb { padding: 0 14px 10px; font-size: 12px; color: #b3b3b3; line-height: 1.5; }
-    .gb ol { margin: 6px 0 6px 18px; padding: 0; }
-    .gb li { margin: 3px 0; }
-    kbd { background: #2a2a2a; border: 1px solid #3a3a3a; border-radius: 3px; padding: 0 4px; font-size: 11px; color: #eee; }
-    #liveBox { display: none; padding: 8px 14px; border-bottom: 1px solid #2a2a2a; }
+    .plrow .ico-btn { border-color: #343434; background: #222; color: #ccc; }
+    .meta { margin-top: 5px; color: #9a9a9a; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .nav {
+      flex: 0 0 auto; display: grid; grid-template-columns: repeat(4, 1fr);
+      background: #161616; border-bottom: 1px solid #242424;
+    }
+    .nav-btn {
+      position: relative; display: flex; align-items: center; justify-content: center; gap: 5px;
+      background: none; border: 0; border-bottom: 2px solid transparent;
+      color: #8e8e8e; font-size: 12px; font-weight: 600; padding: 9px 4px; cursor: pointer;
+    }
+    .nav-btn:hover { color: #e0e0e0; background: rgba(255,255,255,.03); }
+    .nav-btn.on { color: #fff; border-bottom-color: #1ed760; background: rgba(30,215,96,.05); }
+    .nav-btn.on .ico { color: #1ed760; }
+    .nav-badge {
+      font-size: 10px; font-weight: 700; line-height: 1; padding: 2px 5px; border-radius: 999px;
+      background: rgba(240,165,0,.2); color: #f5b324;
+    }
+
+    .tab-body {
+      flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden;
+      overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #363636 transparent;
+    }
+    .tab-pane { padding: 0; }
+    .tab-pad { padding: 12px 14px; }
+
+    #liveBox { display: none; padding: 10px 14px; border-bottom: 1px solid #242424; background: #171717; }
     #liveBox.on { display: block; }
-    .liveHead { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; color: #b3b3b3; margin-bottom: 4px; }
+    .liveHead { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; color: #b3b3b3; margin-bottom: 5px; }
     #liveTitle { font-weight: 700; color: #e6e6e6; }
     .liveBar { height: 4px; background: #2a2a2a; border-radius: 2px; overflow: hidden; margin-bottom: 6px; }
     .liveFill { height: 100%; width: 0%; background: #1ed760; transition: width .18s linear; }
-    #liveList { max-height: 118px; overflow-y: auto; font-size: 11px; line-height: 1.5; }
+    #liveList { max-height: 108px; overflow-y: auto; font-size: 11px; line-height: 1.5; }
     .liveRow { display: flex; align-items: center; gap: 6px; padding: 1px 0; animation: liveIn .22s ease-out; }
-    .liveRow .lb { flex: 0 0 auto; font-size: 9px; padding: 1px 4px; border-radius: 3px; background: #2a2a2a; color: #b3b3b3; }
+    .liveRow .lb { flex: 0 0 auto; font-size: 9px; padding: 1px 5px; border-radius: 3px; background: #262626; color: #b3b3b3; }
     .liveRow .ln { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #e6e6e6; }
     .liveRow .lc { flex: 0 0 auto; color: #8a8a8a; }
     @keyframes liveIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: none; } }
-    .tools { display: flex; gap: 6px; padding: 8px 14px; border-bottom: 1px solid #2a2a2a; }
-    .tools input[type="search"] { flex: 1 1 50%; min-width: 0; background: #242424; color: #eee; border: 1px solid #3a3a3a; border-radius: 5px; padding: 5px 8px; font-size: 12px; }
-    .tools select { flex: 1 1 50%; min-width: 0; background: #242424; color: #eee; border: 1px solid #3a3a3a; border-radius: 5px; padding: 4px 4px; font-size: 12px; }
+
+    .tools {
+      position: sticky; top: 0; z-index: 2;
+      display: flex; gap: 6px; padding: 9px 14px;
+      background: #141414; border-bottom: 1px solid #242424;
+    }
+    .search-wrap { position: relative; flex: 1 1 52%; min-width: 0; }
+    .search-wrap .ico { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); color: #7a7a7a; pointer-events: none; }
+    .tools input[type="search"] {
+      width: 100%; background: #222; color: #eee; border: 1px solid #343434;
+      border-radius: 6px; padding: 5px 8px 5px 27px; font-size: 12px;
+    }
+    .tools select {
+      flex: 1 1 48%; min-width: 0; background: #222; color: #eee;
+      border: 1px solid #343434; border-radius: 6px; padding: 5px 6px; font-size: 12px;
+    }
     .tools select:disabled { opacity: .5; }
-    input:focus, select:focus { outline: 1px solid #1ed760; }
-    .list { overflow-y: auto; max-height: 30vh; padding: 4px 0; scrollbar-width: thin; scrollbar-color: #3a3a3a transparent; }
-    .row { display: flex; align-items: center; gap: 8px; padding: 5px 14px; border-left: 3px solid transparent; }
+    input:focus, select:focus { outline: 1px solid #1ed760; border-color: #1ed760; }
+
+    .list { padding: 4px 0; }
+    .row { display: flex; align-items: center; gap: 8px; padding: 6px 14px; border-left: 3px solid transparent; }
+    .row:hover { background: rgba(255,255,255,.025); }
     .row.unassigned { border-left-color: #f0a500; background: rgba(240,165,0,.06); }
-    .aname { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .acount { flex: 0 0 auto; color: #8a8a8a; font-size: 11px; }
-    .row select { flex: 0 0 150px; background: #242424; color: #eee; border: 1px solid #3a3a3a; border-radius: 5px; padding: 3px 4px; font-size: 12px; }
-    details { border-top: 1px solid #2a2a2a; padding: 8px 14px; }
-    summary { cursor: pointer; color: #b3b3b3; font-size: 12px; }
-    .brow { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
-    .brow input { flex: 1 1 auto; min-width: 0; background: #242424; color: #eee; border: 1px solid #3a3a3a; border-radius: 5px; padding: 4px 7px; font-size: 12px; }
-    .brow button { background: #242424; color: #ccc; border: 1px solid #3a3a3a; border-radius: 5px; width: 26px; height: 26px; cursor: pointer; font-size: 12px; line-height: 1; padding: 0; }
-    .brow button:hover { background: #303030; color: #fff; }
-    .brow button.bx:hover { border-color: #ff6b6b; color: #ff6b6b; }
+    .aname { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; }
+    .acount { flex: 0 0 auto; color: #8a8a8a; font-size: 11px; background: #202020; padding: 1px 6px; border-radius: 999px; }
+    .row select { flex: 0 0 138px; background: #222; color: #eee; border: 1px solid #343434; border-radius: 6px; padding: 4px 6px; font-size: 12px; }
+
+    .sec-head { font-size: 12px; font-weight: 700; color: #fff; margin-bottom: 2px; }
+    .sec-sub { font-size: 11px; color: #9a9a9a; margin-bottom: 10px; line-height: 1.4; }
+    .brow { display: flex; align-items: center; gap: 6px; margin-top: 7px; }
+    .brow input {
+      flex: 1 1 auto; min-width: 0; background: #222; color: #eee;
+      border: 1px solid #343434; border-radius: 6px; padding: 5px 8px; font-size: 12px;
+    }
+    .brow button {
+      background: #222; color: #ccc; border: 1px solid #343434; border-radius: 6px;
+      width: 28px; height: 28px; cursor: pointer; padding: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .brow button:hover:not(:disabled) { background: #2e2e2e; color: #fff; }
+    .brow button:disabled { opacity: .35; cursor: default; }
+    .brow button.bx:hover:not(:disabled) { border-color: #ff6b6b; color: #ff6b6b; }
     .badd { display: flex; gap: 6px; margin-top: 10px; }
-    .badd input { flex: 1 1 auto; min-width: 0; background: #242424; color: #eee; border: 1px solid #3a3a3a; border-radius: 5px; padding: 5px 8px; font-size: 12px; }
-    #prevBody { margin-top: 8px; max-height: 180px; overflow-y: auto; font-size: 11px; color: #b3b3b3; line-height: 1.5; }
-    .bkt { color: #1ed760; font-weight: 700; margin-top: 6px; }
-    .grp { color: #e6e6e6; margin-top: 3px; }
-    .trk { padding-left: 12px; color: #9a9a9a; }
-    .foot { border-top: 1px solid #2a2a2a; padding: 10px 14px 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    #status { flex: 1 1 100%; font-size: 12px; line-height: 1.4; color: #b3b3b3; min-height: 17px; word-break: break-word; }
-    #status.ok { color: #1ed760; } #status.warn { color: #f0a500; } #status.err { color: #ff6b6b; }
-    .auto { flex: 1 1 100%; display: flex; align-items: center; gap: 6px; font-size: 11px; color: #9a9a9a; cursor: pointer; }
-    .auto input { accent-color: #1ed760; margin: 0; }
-    button.btn { border: 1px solid #3a3a3a; background: #242424; color: #eee; border-radius: 6px; padding: 6px 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
-    button.btn:hover:not(:disabled) { background: #2e2e2e; }
-    button.btn:disabled { opacity: .45; cursor: default; }
-    #apply { background: #1ed760; border-color: #1ed760; color: #000; flex: 1 1 auto; }
-    #apply:hover:not(:disabled) { background: #3be477; }
-    #apply:disabled { background: #1d5c36; border-color: #1d5c36; color: #9adfb5; opacity: 1; }
-    .sup-copy { font-size: 12px; color: #b3b3b3; line-height: 1.45; margin-top: 6px; }
-    .sup-amts { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
-    .sup-amt { flex: 1 1 auto; min-width: 52px; border: 1px solid #3a3a3a; background: #242424; color: #ddd; border-radius: 6px; padding: 5px 8px; font-size: 12px; font-weight: 600; cursor: pointer; text-align: center; }
-    .sup-amt:hover { background: #2e2e2e; color: #fff; }
-    .sup-amt.on { border-color: #0070ba; background: rgba(0,112,186,.22); color: #fff; }
+    .badd input {
+      flex: 1 1 auto; min-width: 0; background: #222; color: #eee;
+      border: 1px solid #343434; border-radius: 6px; padding: 5px 8px; font-size: 12px;
+    }
+    .preset-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 12px; padding-top: 12px; border-top: 1px solid #242424; }
+
+    #prevBody { font-size: 12px; color: #b3b3b3; line-height: 1.5; }
+    .bkt { color: #1ed760; font-weight: 700; margin-top: 10px; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; }
+    .bkt:first-child { margin-top: 0; }
+    .grp { color: #e6e6e6; margin-top: 5px; font-weight: 600; }
+    .trk { padding-left: 12px; color: #9a9a9a; font-size: 11px; }
+
+    .gb { font-size: 12px; color: #b3b3b3; line-height: 1.55; }
+    .gb ol { margin: 8px 0 10px 18px; padding: 0; }
+    .gb li { margin: 5px 0; }
+    kbd { background: #242424; border: 1px solid #383838; border-radius: 4px; padding: 1px 5px; font-size: 11px; color: #eee; }
+
+    .sup-card { background: #1a1a1a; border: 1px solid #282828; border-radius: 10px; padding: 12px; }
+    .sup-copy { font-size: 12px; color: #b3b3b3; line-height: 1.45; }
+    .sup-amts { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+    .sup-amt {
+      flex: 1 1 auto; min-width: 52px; border: 1px solid #343434; background: #222; color: #ddd;
+      border-radius: 6px; padding: 6px 8px; font-size: 12px; font-weight: 600; cursor: pointer; text-align: center;
+    }
+    .sup-amt:hover { background: #2c2c2c; color: #fff; }
+    .sup-amt.on { border-color: #0070ba; background: rgba(0,112,186,.24); color: #fff; }
     .sup-custom { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
-    .sup-custom input { flex: 1 1 auto; min-width: 0; background: #242424; color: #eee; border: 1px solid #3a3a3a; border-radius: 5px; padding: 5px 8px; font-size: 12px; }
+    .sup-custom input {
+      flex: 1 1 auto; min-width: 0; background: #222; color: #eee;
+      border: 1px solid #343434; border-radius: 6px; padding: 6px 8px; font-size: 12px;
+    }
     .sup-actions { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
     #supPay { flex: 1 1 auto; background: #0070ba; border-color: #0070ba; color: #fff; }
     #supPay:hover:not(:disabled) { background: #005ea6; border-color: #005ea6; }
     #supDone { background: none; border: 0; color: #8a8a8a; font-size: 11px; cursor: pointer; padding: 2px 4px; text-decoration: underline; }
     #supDone:hover { color: #ccc; }
-    #supQrBtn { background: #242424; border: 1px solid #3a3a3a; color: #ddd; border-radius: 6px; padding: 6px 9px; font-size: 12px; font-weight: 600; cursor: pointer; }
-    #supQrBtn:hover { background: #2e2e2e; color: #fff; }
-    .sup-qr { margin-top: 10px; padding: 10px; border-radius: 8px; background: #101010; border: 1px solid #2e2e2e; text-align: center; }
+    #supQrBtn { background: #222; border: 1px solid #343434; color: #ddd; border-radius: 6px; padding: 6px 10px; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+    #supQrBtn:hover { background: #2c2c2c; color: #fff; }
+    .sup-qr { margin-top: 10px; padding: 10px; border-radius: 8px; background: #101010; border: 1px solid #2a2a2a; text-align: center; }
     .sup-qr img { display: block; width: 168px; max-width: 100%; height: auto; margin: 0 auto; border-radius: 8px; }
     .sup-qr-cap { margin-top: 6px; font-size: 11px; color: #9a9a9a; }
-    .sup-badge { margin-top: 8px; padding: 6px 8px; border-radius: 6px; background: rgba(30,215,96,.12); border: 1px solid rgba(30,215,96,.3); color: #1ed760; font-size: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    #supNudge { border-top: 1px solid #2a2a2a; padding: 7px 14px; background: rgba(0,112,186,.08); display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; color: #cfd8e3; }
+    .sup-badge { margin-top: 10px; padding: 7px 9px; border-radius: 6px; background: rgba(30,215,96,.12); border: 1px solid rgba(30,215,96,.3); color: #1ed760; font-size: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+    #supNudge {
+      flex: 0 0 auto; border-top: 1px solid #242424; padding: 7px 14px;
+      background: rgba(0,112,186,.09); display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; font-size: 11px; color: #cfd8e3;
+    }
     #supNudge .sn-act { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
     #supNudgeGo { background: #0070ba; border-color: #0070ba; color: #fff; padding: 3px 8px; font-size: 11px; }
     #supNudgeGo:hover { background: #005ea6; }
     #supNudgeX { background: none; border: 0; color: #8a8a8a; font-size: 15px; line-height: 1; cursor: pointer; padding: 0 2px; }
     #supNudgeX:hover { color: #fff; }
+
+    .foot {
+      flex: 0 0 auto; border-top: 1px solid #242424; background: #181818;
+      padding: 9px 14px 11px; display: flex; flex-direction: column; gap: 7px;
+    }
+    #status { font-size: 11.5px; line-height: 1.35; color: #b3b3b3; min-height: 16px; word-break: break-word; }
+    #status.ok { color: #1ed760; } #status.warn { color: #f0a500; } #status.err { color: #ff6b6b; }
+    .auto { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #9a9a9a; cursor: pointer; }
+    .auto input { accent-color: #1ed760; margin: 0; }
+    .foot-acts { display: flex; gap: 8px; align-items: center; }
+    button.btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: 1px solid #343434; background: #222; color: #eee;
+      border-radius: 6px; padding: 6px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    button.btn:hover:not(:disabled) { background: #2c2c2c; }
+    button.btn:disabled { opacity: .45; cursor: default; }
+    #apply { background: #1ed760; border-color: #1ed760; color: #000; flex: 1 1 auto; }
+    #apply:hover:not(:disabled) { background: #3be477; }
+    #apply:disabled { background: #1d5c36; border-color: #1d5c36; color: #9adfb5; opacity: 1; }
   </style>
-  <button id="pill" title="Sort this playlist">Sort</button>
+  <button id="pill" title="Sort this playlist">${ICO.bars}<span>Sort</span></button>
   <div id="panel" hidden>
     <div class="head">
-      <div><div class="title">Playlist Vibe Sorter</div><div class="sub" id="pl"></div></div>
-      <button id="close" aria-label="Close">×</button>
+      <div class="brand">
+        <span class="brand-mark">${ICO.bars}</span>
+        <div class="brand-txt">
+          <div class="title">Playlist Vibe Sorter</div>
+          <div class="sub" id="pl"></div>
+        </div>
+      </div>
+      <div class="head-acts">
+        <button class="ico-btn" id="guideBtn" title="Setup guide" aria-label="Setup guide">${ICO.help}</button>
+        <button class="ico-btn" id="close" title="Close (Esc)" aria-label="Close">${ICO.close}</button>
+      </div>
     </div>
-    <div class="plrow">
-      <select id="plPick" aria-label="Saved playlists"></select>
-      <button class="btn" id="plOpen" title="Open the selected playlist on Spotify">Open</button>
+    <div class="plbar">
+      <div class="plrow">
+        <select id="plPick" aria-label="Saved playlists"></select>
+        <button class="ico-btn" id="plOpen" title="Open playlist on Spotify" aria-label="Open playlist on Spotify">${ICO.ext}</button>
+        <button class="ico-btn" id="reload" title="Reload playlist" aria-label="Reload playlist">${ICO.refresh}</button>
+      </div>
+      <div class="meta" id="meta"></div>
     </div>
-    <div class="meta" id="meta"></div>
-    <div id="liveBox">
-      <div class="liveHead"><span id="liveTitle">Live moves</span><span id="liveCount"></span></div>
-      <div class="liveBar"><div class="liveFill" id="liveFill"></div></div>
-      <div id="liveList"></div>
+    <nav class="nav" role="tablist" aria-label="Sections">
+      <button type="button" class="nav-btn on" data-tab="artists" role="tab" aria-selected="true">${ICO.artists}<span>Artists</span><span class="nav-badge" id="navMissing" hidden></span></button>
+      <button type="button" class="nav-btn" data-tab="buckets" role="tab" aria-selected="false">${ICO.buckets}<span>Buckets</span></button>
+      <button type="button" class="nav-btn" data-tab="preview" role="tab" aria-selected="false">${ICO.preview}<span>Preview</span></button>
+      <button type="button" class="nav-btn" data-tab="support" role="tab" aria-selected="false">${ICO.heart}<span>Support</span></button>
+    </nav>
+    <div class="tab-body">
+      <div id="liveBox">
+        <div class="liveHead"><span id="liveTitle">Live moves</span><span id="liveCount"></span></div>
+        <div class="liveBar"><div class="liveFill" id="liveFill"></div></div>
+        <div id="liveList"></div>
+      </div>
+      <section class="tab-pane" id="pane-artists">
+        <div class="tools">
+          <div class="search-wrap">
+            ${ICO.search}
+            <input id="q" type="search" placeholder="Filter artists…" aria-label="Filter artists">
+          </div>
+          <select id="bulk" aria-label="Assign all unassigned"></select>
+        </div>
+        <div class="list" id="list"></div>
+      </section>
+      <section class="tab-pane tab-pad" id="pane-buckets" hidden>
+        <div class="sec-head">Buckets &amp; order</div>
+        <div class="sec-sub" id="bktSum"></div>
+        <div id="bktList"></div>
+        <div class="badd">
+          <input id="bktNew" maxlength="40" placeholder="New bucket name" aria-label="New bucket name">
+          <button class="btn" id="bktAdd">Add</button>
+        </div>
+        <div class="preset-row">
+          <button class="btn" id="expCfg">${ICO.export}<span>Export preset</span></button>
+          <button class="btn" id="impCfg">${ICO.import}<span>Import preset</span></button>
+          <input id="impFile" type="file" accept=".json,application/json" hidden>
+        </div>
+      </section>
+      <section class="tab-pane tab-pad" id="pane-preview" hidden>
+        <div class="sec-head">Sort preview</div>
+        <div class="sec-sub" id="prevSum"></div>
+        <div id="prevBody"></div>
+      </section>
+      <section class="tab-pane tab-pad" id="pane-support" hidden>
+        <div class="sup-card">
+          <div class="sec-head" id="supSum">Support via PayPal</div>
+          <div class="sup-copy">Playlist Vibe Sorter is free, local, and ad-free. If it saved you time, you can chip in via PayPal.</div>
+          <div class="sup-amts" id="supAmts"></div>
+          <div class="sup-custom" id="supCustomWrap" hidden>
+            <input id="supCustom" type="number" min="1" step="1" placeholder="Custom amount" aria-label="Custom donation amount">
+          </div>
+          <div class="sup-actions">
+            <button class="btn" id="supPay">Donate with PayPal</button>
+            <button type="button" id="supQrBtn">${ICO.qr}<span>QR</span></button>
+            <button type="button" id="supDone">I already donated</button>
+          </div>
+          <div class="sup-qr" id="supQrBox" hidden>
+            <img id="supQrImg" alt="PayPal QR code">
+            <div class="sup-qr-cap">Scan with your phone to donate via PayPal</div>
+          </div>
+          <div class="sup-badge" id="supBadge" hidden>
+            <span>Thank you for supporting Playlist Vibe Sorter!</span>
+            <button type="button" id="supReset" style="background:none;border:0;color:#8a8a8a;font-size:11px;cursor:pointer;text-decoration:underline;">Reset</button>
+          </div>
+        </div>
+      </section>
+      <section class="tab-pane tab-pad" id="pane-guide" hidden>
+        <div class="sec-head">Setup guide</div>
+        <div class="gb">
+          <ol>
+            <li>Open any playlist page on <b>open.spotify.com</b>. It loads automatically.</li>
+            <li>In <b>Buckets</b>, rename, reorder, add, or remove buckets (top to bottom).</li>
+            <li>In <b>Artists</b>, assign every artist to a bucket. Unassigned artists are amber and block sorting.</li>
+            <li>Press <b>Sort playlist</b> and watch <b>Live moves</b>. Keep <b>Refresh Spotify view when done</b> ticked to see the result immediately.</li>
+            <li>Wrong order? <b>Undo</b> restores the last saved order (up to 3 per playlist).</li>
+            <li>Back up or share your setup with <b>Export preset</b> / <b>Import preset</b>.</li>
+          </ol>
+          <div><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> toggles this panel · <kbd>Esc</kbd> closes it · Drag header to move.</div>
+          <div style="margin-top:12px;"><button type="button" class="btn" id="guideBack">Back to panel</button></div>
+        </div>
+      </section>
     </div>
-    <div class="tools">
-      <input id="q" type="search" placeholder="Filter artists…" aria-label="Filter artists">
-      <select id="bulk" aria-label="Assign all unassigned"></select>
-    </div>
-    <details id="bktBox">
-      <summary id="bktSum">Buckets &amp; order</summary>
-      <div id="bktList"></div>
-      <div class="badd">
-        <input id="bktNew" maxlength="40" placeholder="New bucket name" aria-label="New bucket name">
-        <button class="btn" id="bktAdd">Add</button>
-      </div>
-      <div class="badd">
-        <button class="btn" id="expCfg">Export preset</button>
-        <button class="btn" id="impCfg">Import preset</button>
-        <input id="impFile" type="file" accept=".json,application/json" hidden>
-      </div>
-    </details>
-    <details id="guide">
-      <summary>Setup guide</summary>
-      <div class="gb">
-        <ol>
-          <li>Open any playlist page on open.spotify.com. It is picked up automatically.</li>
-          <li>In <b>Buckets &amp; order</b>, rename, reorder, add or remove buckets. They run top to bottom.</li>
-          <li>Assign every artist in the list to a bucket. Unassigned artists are amber and block sorting.</li>
-          <li>Press <b>Sort playlist</b> and watch <b>Live moves</b>. Keep <b>Refresh Spotify view when done</b> ticked to see the result immediately.</li>
-          <li>Wrong order? <b>Undo</b> restores the last saved order (up to 3 per playlist).</li>
-          <li>Share or back up your setup with <b>Export preset</b> / <b>Import preset</b>. Switch playlists in the dropdown; <b>Open</b> jumps to one on Spotify.</li>
-        </ol>
-        <div><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> toggles this panel. <kbd>Esc</kbd> closes it. Drag the header to move it.</div>
-      </div>
-    </details>
-    <div class="list" id="list"></div>
-    <details id="prev"><summary id="prevSum">Preview order</summary><div id="prevBody"></div></details>
-    <details id="support">
-      <summary id="supSum">Support / Donate via PayPal</summary>
-      <div class="sup-copy">Playlist Vibe Sorter is free, local, and ad-free. If it saved you time, you can chip in via PayPal.</div>
-      <div class="sup-amts" id="supAmts"></div>
-      <div class="sup-custom" id="supCustomWrap" hidden>
-        <input id="supCustom" type="number" min="1" step="1" placeholder="Custom amount" aria-label="Custom donation amount">
-      </div>
-      <div class="sup-actions">
-        <button class="btn" id="supPay">Donate with PayPal</button>
-        <button type="button" id="supQrBtn">QR</button>
-        <button type="button" id="supDone">I already donated</button>
-      </div>
-      <div class="sup-qr" id="supQrBox" hidden>
-        <img id="supQrImg" alt="PayPal QR code">
-        <div class="sup-qr-cap">Scan with your phone to donate via PayPal</div>
-      </div>
-      <div class="sup-badge" id="supBadge" hidden>
-        <span>Thank you for supporting Playlist Vibe Sorter!</span>
-        <button type="button" id="supReset" style="background:none;border:0;color:#8a8a8a;font-size:11px;cursor:pointer;text-decoration:underline;">Reset</button>
-      </div>
-    </details>
     <div id="supNudge" hidden>
       <span>Enjoying Vibe Sorter? Support it via PayPal</span>
       <span class="sn-act">
@@ -698,14 +849,37 @@
     <div class="foot">
       <div id="status"></div>
       <label class="auto"><input type="checkbox" id="autoReload"> Refresh Spotify view when done</label>
-      <button class="btn" id="undo">Undo</button>
-      <button class="btn" id="reload">Reload</button>
-      <button class="btn" id="apply">Sort playlist</button>
+      <div class="foot-acts">
+        <button class="btn" id="undo">${ICO.undo}<span>Undo</span></button>
+        <button class="btn" id="apply">${ICO.bars}<span>Sort playlist</span></button>
+      </div>
     </div>
   </div>`;
 
   const $ = id => root.getElementById(id);
-  const state = { playlist: null, loading: false, busy: false, busyKind: null, filter: '' };
+  const state = { playlist: null, loading: false, busy: false, busyKind: null, filter: '', tab: 'artists', guide: false };
+
+  function setTab(tab) {
+    state.tab = tab;
+    state.guide = false;
+    $('guideBtn').classList.remove('on');
+    for (const btn of root.querySelectorAll('.nav-btn')) {
+      const on = btn.dataset.tab === tab;
+      btn.classList.toggle('on', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    for (const pane of root.querySelectorAll('.tab-pane')) {
+      pane.hidden = pane.id !== 'pane-' + tab;
+    }
+    if (tab === 'preview') renderPreview(true);
+  }
+  function toggleGuide(force) {
+    state.guide = typeof force === 'boolean' ? force : !state.guide;
+    $('guideBtn').classList.toggle('on', state.guide);
+    for (const pane of root.querySelectorAll('.tab-pane')) {
+      pane.hidden = state.guide ? pane.id !== 'pane-guide' : pane.id !== 'pane-' + state.tab;
+    }
+  }
 
   function setStatus(msg, kind) {
     const el = $('status');
@@ -759,16 +933,22 @@
 
   function renderMeta() {
     const p = state.playlist;
-    if (!p) { $('meta').textContent = state.loading ? 'Loading…' : 'Open a playlist page first.'; return; }
+    const badge = $('navMissing');
+    if (!p) {
+      $('meta').textContent = state.loading ? 'Loading…' : 'Open a playlist page first.';
+      badge.hidden = true;
+      return;
+    }
     const byArtist = artistCounts(p);
     const missing = missingArtists(p).length;
     $('meta').textContent = byArtist.size + ' artists · ' + p.items.filter(x => x.isTrack).length + ' tracks · ' +
-      (missing ? missing + ' unassigned' : 'all assigned') +
-      ' · ' + (buckets.length ? buckets.join(' → ') : 'no buckets');
+      (missing ? missing + ' unassigned' : 'all assigned');
+    badge.hidden = !missing;
+    badge.textContent = String(missing);
   }
 
   function renderBuckets() {
-    $('bktSum').textContent = 'Buckets & order — ' + buckets.join(' → ');
+    $('bktSum').textContent = 'Order: ' + (buckets.length ? buckets.join(' → ') : 'none');
     const list = $('bktList');
     list.textContent = '';
     buckets.forEach((name, i) => {
@@ -782,17 +962,17 @@
       inp.addEventListener('change', () => renameBucket(i, inp.value));
 
       const up = document.createElement('button');
-      up.textContent = '↑'; up.title = 'Move up';
+      up.innerHTML = ICO.up; up.title = 'Move up'; up.setAttribute('aria-label', 'Move up');
       up.disabled = i === 0 || state.busy;
       up.addEventListener('click', () => moveBucket(i, -1));
 
       const down = document.createElement('button');
-      down.textContent = '↓'; down.title = 'Move down';
+      down.innerHTML = ICO.down; down.title = 'Move down'; down.setAttribute('aria-label', 'Move down');
       down.disabled = i === buckets.length - 1 || state.busy;
       down.addEventListener('click', () => moveBucket(i, 1));
 
       const del = document.createElement('button');
-      del.className = 'bx'; del.textContent = '×'; del.title = 'Remove bucket';
+      del.className = 'bx'; del.innerHTML = ICO.trash; del.title = 'Remove bucket'; del.setAttribute('aria-label', 'Remove bucket');
       del.disabled = state.busy;
       del.addEventListener('click', () => removeBucket(i));
 
@@ -903,17 +1083,16 @@
 
   function renderPreview(forceBody) {
     const p = state.playlist;
-    const det = $('prev');
-    if (!p) { $('prevSum').textContent = 'Preview order'; return; }
+    if (!p) { $('prevSum').textContent = 'Load a playlist to preview its sorted order.'; $('prevBody').textContent = ''; return; }
     const { missing, groups } = buildPlan(p);
     if (missing.length) {
-      $('prevSum').textContent = 'Preview — ' + missing.length + ' artist' + (missing.length === 1 ? '' : 's') + ' unassigned';
+      $('prevSum').textContent = missing.length + ' artist' + (missing.length === 1 ? '' : 's') + ' unassigned — assign them in Artists first.';
       $('prevBody').textContent = '';
       return;
     }
     const tracks = groups.reduce((n, g) => n + g.count, 0);
-    $('prevSum').textContent = 'Preview — ' + groups.length + ' groups, ' + tracks + ' tracks';
-    if (!det.open && !forceBody) return;
+    $('prevSum').textContent = groups.length + ' artist groups · ' + tracks + ' tracks';
+    if (state.tab !== 'preview' && !forceBody) return;
     const body = $('prevBody');
     body.textContent = '';
     let cur = null;
@@ -1006,16 +1185,17 @@
     const reloadBtn = $('reload');
     const undoBtn = $('undo');
     const openBtn = $('plOpen');
+    const undoSpan = undoBtn.querySelector('span');
     if (state.busy) {
       applyBtn.disabled = true; reloadBtn.disabled = true; undoBtn.disabled = true;
       openBtn.disabled = true; $('plPick').disabled = true;
-      applyBtn.textContent = state.busyKind === 'sort' ? 'Sorting…' : 'Sort playlist';
-      undoBtn.textContent = state.busyKind === 'undo' ? 'Restoring…' : 'Undo';
+      applyBtn.querySelector('span').textContent = state.busyKind === 'sort' ? 'Sorting…' : 'Sort playlist';
+      undoSpan.textContent = state.busyKind === 'undo' ? 'Restoring…' : 'Undo';
       return;
     }
     const backups = p ? getBackups(p.id) : [];
     const b = backups.length ? backups[backups.length - 1] : null;
-    undoBtn.textContent = b ? 'Undo (' + backups.length + ')' : 'Undo';
+    undoSpan.textContent = b ? 'Undo (' + backups.length + ')' : 'Undo';
     undoBtn.disabled = !b || state.loading;
     undoBtn.title = b
       ? 'Restore order from before the last sort (' + (b.at || 'saved') + '); ' +
@@ -1024,7 +1204,7 @@
     reloadBtn.disabled = state.loading || state.busy;
     openBtn.disabled = !p || state.busy || state.loading;
     $('plPick').disabled = state.busy || state.loading;
-    applyBtn.textContent = 'Sort playlist';
+    applyBtn.querySelector('span').textContent = 'Sort playlist';
     if (!p) { applyBtn.disabled = true; return; }
     const missing = missingArtists(p);
     applyBtn.disabled = state.loading || missing.length > 0 || !buckets.length || !p.items.some(x => x.isTrack);
@@ -1089,9 +1269,10 @@
     }
     const biz = (DONATE_CONFIG.paypalBusiness || '').trim();
     if (biz) {
-      let u = 'https://www.paypal.com/donate/?business=' + encodeURIComponent(biz) +
+      let u = 'https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=' + encodeURIComponent(biz) +
         '&currency_code=' + encodeURIComponent(cur) +
-        '&item_name=' + encodeURIComponent(DONATE_CONFIG.itemName || 'Playlist Vibe Sorter');
+        '&item_name=' + encodeURIComponent(DONATE_CONFIG.itemName || 'Playlist Vibe Sorter') +
+        '&no_shipping=1';
       if (amount) u += '&amount=' + encodeURIComponent(String(amount));
       return u;
     }
@@ -1134,7 +1315,7 @@
     $('supPay').textContent = amt ? ('Donate $' + amt + ' with PayPal') : 'Donate with PayPal';
 
     const donated = Boolean(supportState.donatedAt);
-    $('supSum').textContent = donated ? 'Support / Donated ♥' : 'Support / Donate via PayPal';
+    $('supSum').textContent = donated ? 'Support via PayPal · Donated ♥' : 'Support via PayPal';
     $('supBadge').hidden = !donated;
     $('supDone').hidden = donated;
     $('supNudge').hidden = donated || supportState.dismissedNudge || supportState.sortCount < 2;
@@ -1512,6 +1693,11 @@
   // ---- events --------------------------------------------------------------
   $('pill').addEventListener('click', toggle);
   $('close').addEventListener('click', hide);
+  $('guideBtn').addEventListener('click', () => toggleGuide());
+  $('guideBack').addEventListener('click', () => toggleGuide(false));
+  for (const btn of root.querySelectorAll('.nav-btn')) {
+    btn.addEventListener('click', () => setTab(btn.dataset.tab));
+  }
   $('reload').addEventListener('click', () => loadPlaylist(state.playlist ? state.playlist.id : undefined));
   $('apply').addEventListener('click', runSort);
   $('undo').addEventListener('click', runUndo);
@@ -1554,7 +1740,6 @@
   $('bktNew').addEventListener('keydown', e => {
     if (e.key === 'Enter') { e.preventDefault(); addBucket($('bktNew').value); }
   });
-  $('prev').addEventListener('toggle', () => renderPreview(true));
   try { $('autoReload').checked = localStorage.getItem(AUTORELOAD_KEY) !== '0'; }
   catch { $('autoReload').checked = true; }
   $('autoReload').addEventListener('change', () => {
@@ -1568,7 +1753,7 @@
   $('supQrBtn').addEventListener('click', () => {
     const box = $('supQrBox');
     box.hidden = !box.hidden;
-    $('supQrBtn').textContent = box.hidden ? 'QR' : 'Hide QR';
+    $('supQrBtn').querySelector('span').textContent = box.hidden ? 'QR' : 'Hide QR';
   });
   $('supDone').addEventListener('click', () => {
     supportState.donatedAt = new Date().toISOString();
@@ -1582,8 +1767,7 @@
     renderSupport();
   });
   $('supNudgeGo').addEventListener('click', () => {
-    $('support').open = true;
-    $('support').scrollIntoView({ block: 'nearest' });
+    setTab('support');
   });
   $('supNudgeX').addEventListener('click', () => {
     supportState.dismissedNudge = true;
