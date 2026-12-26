@@ -1,6 +1,6 @@
 # Playlist Vibe Sorter
 
-A local browser extension that sorts your own Spotify playlist **in place** into vibe buckets (default: Yearning → Genggeng/Thirsttraps → Kpop), keeping every artist's tracks grouped together and alphabetical inside each bucket.
+A local browser extension that sorts your own Spotify playlist **in place** into vibe buckets (default: in my feels → down bad → kpop), keeping every artist's tracks grouped together and alphabetical inside each bucket.
 
 - Works inside the Spotify web player on `open.spotify.com` — no account setup, no server, no third-party service.
 - Nothing leaves your browser: the extension talks only to Spotify's own endpoints using your existing logged-in session, and stores its settings in `localStorage` on `open.spotify.com`.
