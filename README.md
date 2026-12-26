@@ -101,7 +101,7 @@ node scripts\build.mjs
 
 Produces:
 - `dist/firefox/` — unpacked Firefox 128+ build
-- `dist/playlist-vibe-sorter-chrome-1.2.0.zip` — Chrome / Edge upload
-- `dist/playlist-vibe-sorter-firefox-1.2.0.zip` — AMO upload
+- `dist/playlist-vibe-sorter-chrome-1.3.0.zip` — Chrome / Edge upload
+- `dist/playlist-vibe-sorter-firefox-1.3.0.zip` — AMO upload
 
 Before a public store listing, remember the private-API caveat: `api-partner.spotify.com` Pathfinder is the web player's internal API, not the public Web API. It works while the hashes/secrets match the deployed web player, but it can break or be challenged on store review at any time, and the listing must not use Spotify branding as its own.
